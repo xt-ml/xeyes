@@ -1,9 +1,9 @@
 {
   "$schema": "https://xt-ml.github.io/shadow-claw/.well-known/schemas/webvm-recipe.v1.schema.json",
   "schemaVersion": "1.0",
-  "id": "xeyes-demo",
+  "id": "shadow-claw-xeyes",
   "version": "1.0.0",
-  "name": "Xeyes Kiosk",
+  "name": "xeyes",
   "description": "Minimal X11 xeyes GUI appliance on Alpine Linux",
   "target": {
     "os": "linux",
@@ -19,7 +19,11 @@
     },
     "minMemoryMiB": 256
   },
-  "repositories": ["main", "community"],
+  "repositories": [
+    "https://dl-cdn.alpinelinux.org/alpine/v3.25/main",
+    "https://dl-cdn.alpinelinux.org/alpine/v3.25/community",
+    "@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing"
+  ],
   "packages": {
     "apk": ["xeyes"]
   },

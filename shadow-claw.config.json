@@ -1,33 +1,109 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "site": {
-    "title": "ShadowClaw Template",
-    "description": "Published with ShadowClaw",
-    "themeColor": "#121212",
-    "lang": "en"
+    "title": "xeyes",
+    "description": "The classic X11 xeyes demo running in a browser-based ShadowClaw WebVM kiosk.",
+    "themeColor": "#000000",
+    "lang": "en-US"
   },
   "branding": {
-    "titleText": "ShadowClaw Template",
-    "siteUrl": "https://xt-ml.github.io/shadow-claw-template/",
-    "repoUrl": "https://github.com/xt-ml/shadow-claw-template",
-    "repoLabel": "ShadowClaw Template on GitHub",
+    "titleText": "xeyes",
+    "siteUrl": "https://xt-ml.github.io/xeyes/",
+    "repoUrl": "https://github.com/xt-ml/xeyes",
+    "repoLabel": "xeyes on GitHub",
     "faviconPath": "assets/icons/favicon.svg",
     "appleTouchIconPath": "assets/icons/180.png",
     "notFoundPath": "404.html",
-    "logoSlotHtml": "<svg class=\"header-title-logo\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#111827\"/><path d=\"M16 6 L26 12 L16 18 L6 12 Z\" fill=\"#3b82f6\"/><path d=\"M6 12 L16 18 L16 26 L6 20 Z\" fill=\"#1d4ed8\"/><path d=\"M16 18 L26 12 L26 20 L16 26 Z\" fill=\"#1e40af\"/></svg>"
+    "logoSlotHtml": "<svg class=\"header-title-logo\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1\" y=\"5\" width=\"30\" height=\"22\" rx=\"11\" fill=\"#f8fafc\"/><ellipse cx=\"10.5\" cy=\"16\" rx=\"8\" ry=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.5\"/><ellipse cx=\"21.5\" cy=\"16\" rx=\"8\" ry=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.5\"/><circle cx=\"12.5\" cy=\"16\" r=\"4\" fill=\"#111827\"/><circle cx=\"23.5\" cy=\"16\" r=\"4\" fill=\"#111827\"/><circle cx=\"14\" cy=\"14.5\" r=\"1\" fill=\"#ffffff\"/><circle cx=\"25\" cy=\"14.5\" r=\"1\" fill=\"#ffffff\"/></svg>"
   },
   "pwa": {
-    "manifestPath": "manifest.json"
+    "id": "/xeyes/",
+    "scope": "/xeyes/",
+    "name": "xeyes",
+    "shortName": "xeyes",
+    "startUrl": "/xeyes/",
+    "manifestPath": "manifest.json",
+    "backgroundColor": "#000000",
+    "themeColor": "#000000",
+    "screenshots": []
   },
+  "theme": {
+    "stylesheet": "pages/main/theme.css"
+  },
+  "sitemapPath": "sitemap.xml",
   "assets": ["assets"],
   "sidebar": {
-    "pagesHidden": false,
-    "chatHidden": false,
-    "tasksHidden": false,
-    "filesHidden": false,
+    "pagesHidden": true,
+    "chatHidden": true,
+    "tasksHidden": true,
+    "filesHidden": true,
     "defaultPage": "pages"
   },
+  "pages": {
+    "sortOrder": "asc",
+    "defaultPinnedPage": "/pages/main/index.html",
+    "directPages": ["/pages/main/index.html"]
+  },
   "settings": {
-    "defaultToolsProfile": "__builtin_default"
+    "assistantName": "xeyes",
+    "defaultToolsProfile": "none"
+  },
+  "enabledTools": [
+    "vm_status",
+    "x11_list_windows",
+    "x11_wait_for_window",
+    "x11_screenshot",
+    "x11_interact"
+  ],
+  "webvm": {
+    "enabled": true,
+    "mode": "kiosk",
+    "policy": "enforce",
+    "runtime": {
+      "engine": "unkernel",
+      "bootMode": "eager",
+      "memoryMiB": "auto",
+      "offlineCache": "auto"
+    },
+    "storage": {
+      "dataDiskMode": "persistent",
+      "diskNamespace": "shadow-claw-xeyes",
+      "workspaceSync": "off"
+    },
+    "network": {
+      "provision": {
+        "internetAccess": true,
+        "netMode": "packages"
+      },
+      "runtime": {
+        "internetAccess": false,
+        "netMode": "off"
+      }
+    },
+    "display": {
+      "x11": true,
+      "x11Transport": "tcp",
+      "x11Backdrop": false
+    },
+    "audio": {
+      "enabled": false
+    },
+    "kiosk": {
+      "surface": "x11",
+      "chrome": "frameless",
+      "titlebar": {
+        "mode": "hidden",
+        "autoHide": true,
+        "autoHideDelayMs": 3000,
+        "revealOn": "click",
+        "buttons": ["maximize", "fullscreen", "exit"]
+      },
+      "readyWhen": "x11-window",
+      "loadingTitle": "Starting xeyes",
+      "loadingSubtitle": "Provisioning Alpine Linux and launching the X11 xeyes application.",
+      "allowExit": true,
+      "exposeWebMcp": true
+    },
+    "recipes": ["./.well-known/recipes/xeyes.recipe.json"]
   }
 }
