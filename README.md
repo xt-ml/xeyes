@@ -14,13 +14,18 @@ The classic X11 `xeyes` application running as a [ShadowClaw](https://github.com
 2. Wait for ShadowClaw to boot Alpine Linux, provision the recipe, and map the X11 application window.
 3. Move the pointer around the window; the pupils track pointer movement.
 
-The first start installs the `xeyes` Alpine package. Later starts reuse the persistent browser-side VM disk, which can contain provisioned packages without exposing runtime network access.
+The first start installs the pinned Alpine `v3.25` `aarch64` package closure.
+Provisioning tries the static APK cache at
+[`xt-ml.github.io/xeyes-assets`](https://xt-ml.github.io/xeyes-assets/) first
+and falls back to the existing Alpine mirrors for cache misses or service
+failures. Later starts reuse the persistent browser-side VM disk, which can
+contain provisioned packages without exposing runtime network access.
 
 ## What the kiosk provides
 
 - **Real Alpine Linux in the browser.** ShadowClaw runs the guest with [Unkernel](https://github.com/pithings/unkernel).
 - **Real X11 application.** The recipe launches the upstream `xeyes` executable; X11 output and input are forwarded to a responsive browser canvas.
-- **Two-phase networking.** Package access is enabled only during provisioning. Runtime networking is disabled.
+- **Two-phase networking.** Package access is enabled only during provisioning. Runtime networking is disabled. The Pages cache contains the pinned Alpine indexes and APKs; the generator and lock file live in the [xeyes-assets repository](https://github.com/xt-ml/xeyes-assets).
 - **Persistent appliance storage.** Packages and recipe state survive reloads in the `shadow-claw-xeyes` data disk.
 - **Installable PWA.** The site has xeyes-specific manifest metadata and icons.
 - **Kiosk controls.** The X11 window is frameless and maximized. Click the corner reveal control to show the maximize, fullscreen, and exit controls.
@@ -143,7 +148,7 @@ The Unkernel backend requires a modern browser with the WebAssembly features nee
 - hidden, auto-revealed kiosk titlebar controls; and
 - the five enabled VM/X11 tools above.
 
-The portable recipe is [`.well-known/recipes/xeyes.recipe.json`](.well-known/recipes/xeyes.recipe.json). It declares the Alpine repositories, minimum memory, required X11 display, `xeyes` package, executable check, entrypoint, and X11 health check.
+The portable recipe is [`.well-known/recipes/xeyes.recipe.json`](.well-known/recipes/xeyes.recipe.json). It declares Alpine `v3.25` on `aarch64`, the exact package-version pins, repositories, minimum memory, required X11 display, executable check, entrypoint, and X11 health check. Update the recipe and xeyes-assets lock together when intentionally refreshing packages; the generator validates index identity and APK SHA-256 values before publishing.
 
 ## Local development
 

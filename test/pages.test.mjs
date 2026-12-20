@@ -18,9 +18,27 @@ test("site config targets the GitHub Pages xeyes kiosk", () => {
   assert.equal(config.pwa.scope, "/xeyes/");
   assert.equal(config.pwa.startUrl, "/xeyes/");
   assert.equal(config.webvm.network.provision.netMode, "packages");
+  assert.equal(
+    config.webvm.network.provision.alpineCacheMirror,
+    "https://xt-ml.github.io/xeyes-assets",
+  );
   assert.equal(config.webvm.network.runtime.netMode, "off");
   assert.equal(config.webvm.kiosk.exposeWebMcp, true);
   assert.equal(config.theme.stylesheet, "pages/main/theme.css");
+});
+
+test("recipe pins the Alpine aarch64 release and package versions", () => {
+  const recipe = JSON.parse(
+    readFileSync(
+      resolve(ROOT, ".well-known/recipes/xeyes.recipe.json"),
+      "utf8",
+    ),
+  );
+
+  assert.equal(recipe.target.distroVersion, "v3.25");
+  assert.deepEqual(recipe.target.arch, ["aarch64"]);
+  assert.ok(recipe.packages.apk.length > 0);
+  assert.ok(recipe.packages.apk.every((pkg) => pkg.includes("=")));
 });
 
 test("kiosk shell and X11 surfaces always use the monochrome dark theme", () => {
